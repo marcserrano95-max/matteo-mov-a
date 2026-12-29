@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matteo Carofei — Videógrafo y piloto FPV</title>
+<meta name="description" content="Matteo Carofei, videógrafo y piloto de drones FPV con licencia AESA. Deporte, montaña, documentales y marcas. Barcelona · Roma.">
+<meta property="og:title" content="Matteo Carofei — Videógrafo y piloto FPV">
+<meta property="og:description" content="Deporte, montaña, documentales y marcas. Barcelona · Roma.">
+<meta property="og:image" content="media/intro.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@500,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#121111; --bg2:#1b1a19; --ink:#f2efe9; --mute:rgba(242,239,233,.58); --faint:rgba(242,239,233,.28);
+  --line:rgba(242,239,233,.12); --rec:#ff3b30;
+  --serif:"EB Garamond", "Times New Roman", serif;
+  --sans:"Switzer","Inter",Arial,sans-serif;
+  --side:240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+body{font-family:var(--serif);font-size:13px;line-height:16px;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,video{display:block}
+.lab{font-family:var(--sans);font-weight:500;font-size:12px;letter-spacing:.02em;text-transform:uppercase}
+.sc{font-variant-caps:all-small-caps;letter-spacing:.04em}
+em,.it{font-style:italic}
+
+/* Grano de película */
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:60;opacity:.11;animation:grain .6s steps(5) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,3%)}80%{transform:translate(3%,-1%)}100%{transform:translate(0,0)}}
+.vignette{position:fixed;inset:0;pointer-events:none;z-index:59;background:radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.45) 100%)}
+
+/* Entrada */
+.intro{position:relative;height:100vh;height:100svh;overflow:hidden;background:#000}
+.intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9;transform:scale(1.04);transition:transform 12s linear}
+.intro.on video{transform:scale(1)}
+.intro:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,transparent 30%,transparent 55%,rgba(0,0,0,.7) 100%)}
+.intro .top,.intro .bottom{position:absolute;left:16px;right:16px;z-index:2;display:flex;justify-content:space-between;align-items:flex-start}
+.intro .top{top:12px}
+.intro .bottom{bottom:18px;align-items:flex-end}
+.rec{display:flex;align-items:center;gap:8px}
+.rec i{width:8px;height:8px;border-radius:50%;background:var(--rec);animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.name{position:absolute;z-index:2;left:16px;right:16px;bottom:64px;font-family:var(--serif);font-weight:400;font-size:clamp(56px,13.2vw,230px);line-height:.86;letter-spacing:-.02em}
+.name span{display:block;overflow:hidden}
+.name span b{display:block;font-weight:400;transform:translateY(105%);transition:transform 1.3s cubic-bezier(.2,.8,.1,1)}
+.name span:nth-child(2) b{transition-delay:.12s;font-style:italic}
+.intro.on .name span b{transform:none}
+.intro .fade{opacity:0;transition:opacity 1s .7s}
+.intro.on .fade{opacity:1}
+.scroll-hint{display:flex;gap:8px;align-items:center}
+.scroll-hint i{display:block;width:1px;height:28px;background:var(--ink);transform-origin:top;animation:hint 1.8s ease-in-out infinite}
+@keyframes hint{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* Cabecera lateral (como el índice de una revista) */
+header{position:fixed;top:0;left:0;width:var(--side);height:100vh;padding:8px 16px 28px;z-index:40;display:flex;flex-direction:column;gap:0;mix-blend-mode:difference;opacity:0;pointer-events:none;transition:opacity .5s}
+header.show{opacity:1;pointer-events:auto}
+header .role{color:var(--mute)}
+header .switch{display:flex;gap:4px;padding-top:32px}
+header .switch a{color:var(--faint);transition:color .15s}
+header .switch a:hover,header .switch a.cur{color:var(--ink)}
+header .spacer{flex:1}
+header .act{display:flex;flex-direction:column;gap:8px}
+header .row{display:flex;gap:4px;align-items:baseline}
+header .row a:hover{color:var(--faint)}
+header .idx{display:flex;gap:4px;align-items:baseline;cursor:pointer}
+header .idx .rec-list{color:var(--mute);font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
+
+/* Galería lateral */
+.track{position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:flex-start}
+.projects > *{align-self:center}
+.projects > .project:has(.tall){align-self:flex-start}
+.row{will-change:transform}
+.projects{display:flex;align-items:center;gap:160px;padding:0 160px 0 var(--side)}
+.project{flex:none;display:flex;flex-direction:column;cursor:pointer}
+.media{position:relative;overflow:hidden;background:var(--bg2);height:calc(100vh - 32px)}
+.media.tall{aspect-ratio:.8}
+.media.wide{aspect-ratio:1.6;height:62vh}
+.media video,.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.22,1,.36,1),opacity 1.1s,filter 1.3s}
+.media .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mute);transition:opacity .4s}
+.media:not(.wait) .ph{opacity:0}
+.project:hover .media video,.project:hover .media img{transform:scale(1.025)}
+.media.wait video,.media.wait img{opacity:0;filter:blur(14px);transform:scale(1.03)}
+.cap{display:grid;grid-template-columns:28px 1fr auto;gap:16px;padding:8px 16px;align-items:baseline}
+.cap .n{text-align:right}
+.cap .m{color:var(--mute)}
+/* bloque con miniaturas (carrusel) */
+.carousel{width:648px;display:flex;flex-direction:column}
+.carousel .rowc{display:flex;gap:8px;align-items:center}
+.carousel .main{position:relative;flex:1;aspect-ratio:.8;overflow:hidden;background:var(--bg2)}
+.carousel .main > *{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.carousel .main > .on{opacity:1}
+.carousel .thumbs{display:flex;flex-direction:column;gap:2px}
+.carousel .thumbs button{width:64px;height:86px;position:relative;overflow:hidden;opacity:.3;transition:opacity .25s}
+.carousel .thumbs button.on,.carousel .thumbs button:hover{opacity:1}
+.carousel .thumbs img{width:100%;height:100%;object-fit:cover}
+
+/* Sobre mí */
+.about{flex:none;width:min(1080px,86vw);height:100vh;display:grid;grid-template-columns:minmax(260px,38%) 1fr;gap:48px;align-items:center;padding:0 0 0 0}
+.about .pic{aspect-ratio:.8;overflow:hidden;background:var(--bg2)}
+.about .pic img{width:100%;height:100%;object-fit:cover;filter:grayscale(.15) contrast(1.05)}
+.about h2{font-weight:400;font-size:clamp(34px,3.6vw,60px);line-height:1.02;letter-spacing:-.01em;margin:10px 0 22px}
+.about h2 em{color:var(--mute)}
+.about p.lead{font-size:18px;line-height:1.35;max-width:46ch;color:var(--ink)}
+.about dl{display:grid;grid-template-columns:96px 1fr;gap:10px 16px;margin:28px 0 30px;max-width:520px}
+.about dt{color:var(--mute)}
+.about dd{font-size:14px;line-height:18px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border:1px solid var(--ink);border-radius:999px;transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn i{width:7px;height:7px;border-radius:50%;background:#25d366}
+.btn.ghost{border-color:var(--line)}
+.about .ctas{display:flex;gap:10px;flex-wrap:wrap}
+.end-pad{flex:none;width:1px}
+
+/* Reproductor del proyecto */
+.player{position:fixed;inset:0;z-index:80;background:rgba(10,10,10,.96);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .35s}
+.player.open{opacity:1;pointer-events:auto}
+.player .bar{display:flex;justify-content:space-between;align-items:baseline;padding:10px 16px}
+.player .bar .t{display:flex;gap:16px;align-items:baseline}
+.player .bar .t .m{color:var(--mute)}
+.player .screen{flex:1;display:flex;align-items:center;justify-content:center;padding:0 16px 16px;min-height:0}
+.player video{max-width:100%;max-height:100%;background:#000}
+.player .close:hover{color:var(--faint)}
+
+/* Índice */
+.index{position:fixed;inset:0;z-index:70;display:flex;justify-content:flex-end;pointer-events:none}
+.index .shade{position:absolute;inset:0;background:rgba(0,0,0,.6);opacity:0;transition:opacity .4s}
+.index .panel{position:relative;width:min(560px,100%);height:100%;background:#ece9e3;color:#232120;padding:10px 16px 40px;transform:translateX(100%);transition:transform .6s cubic-bezier(.7,0,.2,1);overflow-y:auto;display:flex;flex-direction:column}
+.index.open{pointer-events:auto}
+.index.open .shade{opacity:1}
+.index.open .panel{transform:none}
+.index .panel .head{display:flex;justify-content:space-between}
+.index ol{list-style:none;margin-top:72px;border-top:1px solid rgba(35,33,32,.15)}
+.index li a{display:grid;grid-template-columns:36px 1fr auto;gap:16px;padding:12px 0;border-bottom:1px solid rgba(35,33,32,.15);font-size:22px;line-height:26px;transition:padding .25s}
+.index li a:hover{padding-left:10px}
+.index li .n{font-size:13px;color:rgba(35,33,32,.5)}
+.index li .m{font-size:13px;color:rgba(35,33,32,.5);align-self:center}
+.index .foot{margin-top:auto;padding-top:40px;display:grid;grid-template-columns:96px 1fr;gap:8px 16px;font-size:14px}
+.index .foot dt{color:rgba(35,33,32,.5)}
+
+/* Cursor */
+@media (hover:hover){
+  html.cur-on,html.cur-on *{cursor:none!important}
+  #cursor{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:100;mix-blend-mode:difference}
+  #cursor span{position:absolute;width:8px;height:8px;border-radius:50%;background:#fff;border:1px solid #fff;transform:translate(-50%,-50%);transition:width .35s cubic-bezier(.2,.7,.2,1),height .35s cubic-bezier(.2,.7,.2,1),background-color .2s}
+  #cursor b{position:absolute;transform:translate(14px,-50%);font-family:var(--sans);font-weight:500;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#fff;opacity:0;transition:opacity .2s;white-space:nowrap}
+  #cursor.hover span{width:38px;height:38px;background:transparent}
+  #cursor.hover.label b{opacity:1;transform:translate(26px,-50%)}
+}
+@media (hover:none){#cursor{display:none}}
+
+/* Tablet */
+@media (max-width:1199px){
+  :root{--side:200px}
+  .projects{gap:100px;padding-right:100px}
+  .carousel{width:472px}
+}
+/* Móvil: lista vertical */
+@media (max-width:809px){
+  header{width:100%;height:auto;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:baseline;padding:10px 16px;background:var(--bg);mix-blend-mode:normal}
+  header .name-h{order:0}
+  header .role{order:2;width:100%}
+  header .switch,header .spacer,header .act .row:not(.keep){display:none}
+  header .act{order:1;flex-direction:row;gap:16px}
+  header .idx .rec-list{display:none}
+  .track{height:auto!important}
+  .stage{position:relative;height:auto;display:block;overflow:visible}
+  .row{transform:none!important}
+  .projects{flex-direction:column;gap:56px;padding:70px 0 80px}
+  .project,.carousel{width:100%}
+  .media{height:auto;width:100%}
+  .media.tall{aspect-ratio:.8}
+  .media.wide{aspect-ratio:1.25}
+  .carousel .rowc{flex-direction:column;align-items:stretch}
+  .carousel .thumbs{flex-direction:row;justify-content:space-between;padding:0 16px}
+  .carousel .thumbs button{width:calc((100% - 16px)/9);height:auto;aspect-ratio:.75}
+  .cap{grid-template-columns:28px 1fr;padding:12px 16px 0 16px;position:sticky;top:44px;background:var(--bg);z-index:2}
+  .cap .m{grid-column:2}
+  .about{width:100%;height:auto;grid-template-columns:1fr;gap:24px;padding:0 16px}
+  .about .pic{width:72%}
+  .name{bottom:72px;font-size:21vw}
+  .intro .bottom .hide-m{display:none}
+}
+@media (prefers-reduced-motion:reduce){.grain,.rec i,.scroll-hint i{animation:none}}
+</style>
+</head>
+<body>
+
+<canvas id="noise" width="160" height="160" hidden></canvas>
+<div class="grain" id="grain"></div>
+<div class="vignette"></div>
+
+<!-- ENTRADA -->
+<section class="intro" id="intro">
+  <video src="media/intro.mp4" poster="media/intro.jpg" autoplay muted loop playsinline preload="auto"></video>
+  <div class="top fade">
+    <span class="lab">_matteo.mov</span>
+    <span class="lab rec"><i></i><span id="tc">00:00:00:00</span></span>
+  </div>
+  <h1 class="name" aria-label="Matteo Carofei"><span><b>Matteo</b></span><span><b>Carofei</b></span></h1>
+  <div class="bottom fade">
+    <span class="lab">Videógrafo · Piloto FPV</span>
+    <span class="lab hide-m">Barcelona — Roma</span>
+    <span class="lab scroll-hint">Ver trabajos <i></i></span>
+  </div>
+</section>
+
+<!-- CABECERA -->
+<header id="hdr">
+  <div class="name-h"><a class="lab" href="#intro">Matteo Carofei</a></div>
+  <div class="role it">videógrafo &amp; piloto FPV</div>
+  <div class="switch lab"><a href="#trabajos" class="cur">Trabajos</a><span class="faint" style="font-family:var(--serif)">/</span><a href="#sobre-mi" data-go="about">Sobre mí</a></div>
+  <div class="spacer"></div>
+  <div class="act">
+    <div class="row"><span class="sc">w.</span><a href="https://wa.me/34670207660?text=Hola%20Matteo%2C%20he%20visto%20tu%20web%20y%20quiero%20hablar%20de%20un%20proyecto" target="_blank" rel="noopener">+34 670 20 76 60</a></div>
+    <div class="row"><span class="sc">i.</span><a href="https://www.instagram.com/_matteo.mov/" target="_blank" rel="noopener">@_matteo.mov</a></div>
+    <div class="row"><span class="sc">l.</span><span>Barcelona · Roma</span></div>
+    <div class="idx row keep" id="openIndex" data-cursor="Abrir"><span class="lab">Índice</span><span class="rec-list" id="recent">Dolomitas, Alpe Triathlon,</span><span class="it">[7]</span></div>
+  </div>
+</header>
+
+<!-- GALERÍA -->
+<main class="track" id="trabajos">
+  <div class="stage">
+    <div class="row" id="row">
+      <div class="projects" id="projects">
+
+        <article class="project" data-video="media/dolomitas.mp4" data-title="Dolomitas" data-meta="FPV · Italia" data-cursor="Ver">
+          <div class="media tall wait"><video data-src="media/dolomitas-loop.mp4" poster="media/dolomitas.jpg" muted loop playsinline preload="none"></video><div class="ph lab">[ Cargando fig. 01 ]</div></div>
+          <div class="cap"><span class="n sc">i</span><span>Dolomitas</span><span class="m it">FPV entre picos</span></div>
+        </article>
+
+        <article class="carousel project" data-title="Alpe Triathlon" data-meta="Entre bastidores · gimbal" data-cursor="Ver">
+          <div class="rowc">
+            <div class="main">
+              <video class="on" data-full="media/triatlon.mp4" data-src="media/triatlon-loop.mp4" poster="media/triatlon.jpg" muted loop playsinline preload="none"></video>
+              <video data-full="media/triatlon2.mp4" data-src="media/triatlon2-loop.mp4" poster="media/triatlon2.jpg" muted loop playsinline preload="none"></video>
+            </div>
+            <div class="thumbs">
+              <button class="on" aria-label="Vídeo 1"><img src="media/triatlon.jpg" alt="Salida del agua en el Alpe Triathlon"></button>
+              <button aria-label="Vídeo 2"><img src="media/triatlon2.jpg" alt="Llegada a meta en el Alpe Triathlon"></button>
+            </div>
+          </div>
+          <div class="cap"><span class="n sc">ii</span><span>Alpe Triathlon</span><span class="m it">a pie de carrera</span></div>
+        </article>
+
+        <article class="project" data-video="media/mclaren.mp4" data-title="Un día con McLaren" data-meta="Marca · Circuit de Barcelona-Catalunya" data-cursor="Ver">
+          <div class="media wide wait"><video data-src="media/mclaren-loop.mp4" poster="media/mclaren.jpg" muted loop playsinline preload="none"></video><div class="ph lab">[ Cargando fig. 03 ]</div></div>
+          <div class="cap"><span class="n sc">iii</span><span>Un día con McLaren</span><span class="m it">un ingeniero en el box</span></div>
+        </article>
+
+        <article class="project" data-video="media/gambia.mp4" data-title="Gambia" data-meta="Documental · dron" data-cursor="Ver">
+          <div class="media tall wait"><video data-src="media/gambia-loop.mp4" poster="media/gambia.jpg" muted loop playsinline preload="none"></video><div class="ph lab">[ Cargando fig. 04 ]</div></div>
+          <div class="cap"><span class="n sc">iv</span><span>Gambia</span><span class="m it">documental</span></div>
+        </article>
+
+        <article class="carousel project photos" data-title="Fotografía de viaje" data-meta="Nepal · Camboya · Roma" data-cursor="Siguiente">
+          <div class="rowc">
+            <div class="main">
+              <img class="on" src="media/fotos/f29.jpg" alt="Retrato de un anciano fumando, en blanco y negro">
+              <img src="media/fotos/f35.jpg" alt="Niño con las manos juntas en Nepal" loading="lazy">
+              <img src="media/fotos/f32.jpg" alt="Chica caminando por una calle inundada" loading="lazy">
+              <img src="media/fotos/f34.jpg" alt="Cúpula de San Pedro de noche, Roma" loading="lazy">
+              <img src="media/fotos/f37.jpg" alt="Pico entre nubes en blanco y negro" loading="lazy">
+              <img src="media/fotos/f30.jpg" alt="Mono comiendo de un coco" loading="lazy">
+              <img src="media/fotos/f36.jpg" alt="Hombre en una moto vieja, blanco y negro" loading="lazy">
+              <img src="media/fotos/f33.jpg" alt="Vía Láctea sobre una acampada" loading="lazy">
+              <img src="media/fotos/f31.jpg" alt="Lobo marino dormido en las rocas" loading="lazy">
+            </div>
+            <div class="thumbs">
+              <button class="on"><img src="media/fotos/f29.jpg" alt=""></button>
+              <button><img src="media/fotos/f35.jpg" alt=""></button>
+              <button><img src="media/fotos/f32.jpg" alt=""></button>
+              <button><img src="media/fotos/f34.jpg" alt=""></button>
+              <button><img src="media/fotos/f37.jpg" alt=""></button>
+              <button><img src="media/fotos/f30.jpg" alt=""></button>
+              <button><img src="media/fotos/f36.jpg" alt=""></button>
+              <button><img src="media/fotos/f33.jpg" alt=""></button>
+              <button><img src="media/fotos/f31.jpg" alt=""></button>
+            </div>
+          </div>
+          <div class="cap"><span class="n sc">v</span><span>Fotografía de viaje</span><span class="m it">Nepal · Camboya · Roma</span></div>
+        </article>
+
+        <article class="project" data-video="media/bikepacking.mp4" data-title="Bikepacking" data-meta="Viaje en bici · norte de España" data-cursor="Ver">
+          <div class="media wide wait"><video data-src="media/bikepacking-loop.mp4" poster="media/bikepacking.jpg" muted loop playsinline preload="none"></video><div class="ph lab">[ Cargando fig. 06 ]</div></div>
+          <div class="cap"><span class="n sc">vi</span><span>Bikepacking</span><span class="m it">kilómetros, niebla y costa</span></div>
+        </article>
+
+        <section class="about" id="sobre-mi">
+          <div class="pic"><img src="media/matteo.jpg" alt="Matteo Carofei con su cámara de cine" loading="lazy"></div>
+          <div>
+            <span class="lab" style="color:var(--mute)">vii — Sobre mí</span>
+            <h2>Grabo el esfuerzo<br><em>desde el aire y a pie de carrera.</em></h2>
+            <p class="lead">Soy Matteo, videógrafo y piloto de drones FPV entre Barcelona y Roma. Ruedo deporte de resistencia, montaña, documentales y piezas para marcas, siempre con luz natural y mucho movimiento.</p>
+            <dl>
+              <dt class="sc">Servicios</dt><dd>Eventos deportivos · Vuelo FPV y dron · Documentales · Vídeo para marcas · Fotografía</dd>
+              <dt class="sc">Licencia</dt><dd>Piloto de drones AESA (A2 / STS)</dd>
+              <dt class="sc">Base</dt><dd>Barcelona · Roma — disponible para viajar</dd>
+            </dl>
+            <div class="ctas">
+              <a class="btn" href="https://wa.me/34670207660?text=Hola%20Matteo%2C%20he%20visto%20tu%20web%20y%20quiero%20hablar%20de%20un%20proyecto" target="_blank" rel="noopener" data-cursor="Escribir"><i></i><span class="lab">Hablemos por WhatsApp</span></a>
+              <a class="btn ghost" href="https://www.instagram.com/_matteo.mov/" target="_blank" rel="noopener" data-cursor="Abrir"><span class="lab">Instagram</span></a>
+            </div>
+          </div>
+        </section>
+        <div class="end-pad"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- REPRODUCTOR -->
+<div class="player" id="player" role="dialog" aria-modal="true" aria-label="Reproductor">
+  <div class="bar">
+    <div class="t"><span class="lab" id="pTitle"></span><span class="m it" id="pMeta"></span></div>
+    <button class="lab close" id="pClose" data-cursor="Cerrar">Cerrar ✕</button>
+  </div>
+  <div class="screen"><video id="pVideo" controls playsinline></video></div>
+</div>
+
+<!-- ÍNDICE -->
+<div class="index" id="index" aria-hidden="true">
+  <div class="shade" id="indexShade"></div>
+  <aside class="panel">
+    <div class="head"><span class="lab">Índice — 7</span><button class="lab" id="closeIndex">Cerrar ✕</button></div>
+    <ol id="indexList"></ol>
+    <dl class="foot">
+      <dt class="sc">WhatsApp</dt><dd><a href="https://wa.me/34670207660" target="_blank" rel="noopener">+34 670 20 76 60</a></dd>
+      <dt class="sc">Instagram</dt><dd><a href="https://www.instagram.com/_matteo.mov/" target="_blank" rel="noopener">@_matteo.mov</a></dd>
+      <dt class="sc">Licencia</dt><dd>Piloto AESA A2 / STS</dd>
+      <dt class="sc">Base</dt><dd>Barcelona · Roma</dd>
+    </dl>
+  </aside>
+</div>
+
+<div id="cursor" aria-hidden="true"><span></span><b></b></div>
+
+<script>
+(() => {
+  const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const mobile = () => matchMedia('(max-width:809px)').matches;
+
+  /* Grano generado en el navegador */
+  const cv = $('#noise'), cx = cv.getContext('2d'), id = cx.createImageData(160, 160);
+  for (let i = 0; i < id.data.length; i += 4) { const v = Math.random() * 255; id.data[i] = id.data[i+1] = id.data[i+2] = v; id.data[i+3] = 255; }
+  cx.putImageData(id, 0, 0);
+  $('#grain').style.background = `url(${cv.toDataURL()})`;
+
+  /* Entrada */
+  const intro = $('#intro');
+  requestAnimationFrame(() => setTimeout(() => intro.classList.add('on'), 80));
+  const t0 = performance.now(), tc = $('#tc');
+  const pad = n => String(n).padStart(2, '0');
+  (function tick(){ const t = (performance.now() - t0) / 1000; tc.textContent = `00:${pad(Math.floor(t/60))}:${pad(Math.floor(t%60))}:${pad(Math.floor((t%1)*25))}`; requestAnimationFrame(tick); })();
+
+  /* Galería lateral movida por el scroll */
+  const track = $('#trabajos'), row = $('#row'), hdr = $('#hdr');
+  let dist = 0;
+  function layout(){
+    if (mobile()) { track.style.height = ''; return; }
+    dist = Math.max(0, row.scrollWidth - innerWidth);
+    track.style.height = (dist + innerHeight) + 'px';
+  }
+  let cur = 0, target = 0;
+  function frame(){
+    const top = track.offsetTop;
+    target = Math.min(dist, Math.max(0, scrollY - top));
+    cur += (target - cur) * 0.12;
+    if (Math.abs(target - cur) < .1) cur = target;
+    if (!mobile()) row.style.transform = `translate3d(${-cur}px,0,0)`;
+    hdr.classList.toggle('show', scrollY > innerHeight * .6 || mobile() && scrollY > 40);
+    requestAnimationFrame(frame);
+  }
+  addEventListener('resize', layout); addEventListener('load', layout); layout(); frame();
+
+  /* Vídeos: solo se cargan y reproducen cuando están a la vista */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) {
+      if (!v.src && v.dataset.src) { v.src = v.dataset.src; v.addEventListener('loadeddata', () => v.closest('.media')?.classList.remove('wait'), { once: true }); }
+      if (!v.closest('.main') || v.classList.contains('on')) v.play().catch(()=>{});
+    } else v.pause();
+  }), { rootMargin: '0px 400px 200px 400px' });
+  $$('video[data-src]').forEach(v => io.observe(v));
+
+  /* Carruseles con miniaturas */
+  $$('.carousel').forEach(c => {
+    const items = $$('.main > *', c), th = $$('.thumbs button', c);
+    let i = 0;
+    const go = n => {
+      items[i].classList.remove('on'); th[i].classList.remove('on'); if (items[i].pause) items[i].pause();
+      i = (n + items.length) % items.length;
+      items[i].classList.add('on'); th[i].classList.add('on');
+      if (items[i].tagName === 'VIDEO') { if (!items[i].src) items[i].src = items[i].dataset.src; items[i].play().catch(()=>{}); }
+    };
+    c.go = go; c.idx = () => i;
+    th.forEach((b, n) => b.addEventListener('click', e => { e.stopPropagation(); go(n); }));
+    if (c.classList.contains('photos')) setInterval(() => { if (!document.hidden) go(i + 1); }, 3800);
+  });
+
+  /* Reproductor con sonido */
+  const player = $('#player'), pv = $('#pVideo');
+  function openPlayer(src, title, meta){
+    $('#pTitle').textContent = title; $('#pMeta').textContent = meta;
+    pv.src = src; player.classList.add('open'); pv.play().catch(()=>{});
+  }
+  function closePlayer(){ player.classList.remove('open'); pv.pause(); pv.removeAttribute('src'); pv.load(); }
+  $('#pClose').onclick = closePlayer;
+  addEventListener('keydown', e => { if (e.key === 'Escape') { closePlayer(); toggleIndex(false); } });
+  $$('.project').forEach(p => p.addEventListener('click', () => {
+    if (p.classList.contains('photos')) { p.go(p.idx() + 1); return; }
+    let src = p.dataset.video;
+    if (!src) { const on = $('.main > .on', p); src = on && on.dataset.full; }
+    if (src) openPlayer(src, p.dataset.title, p.dataset.meta);
+  }));
+
+  /* Índice */
+  const idx = $('#index'), list = $('#indexList');
+  const entries = [...$$('.project'), $('#sobre-mi')];
+  const roman = ['i','ii','iii','iv','v','vi','vii'];
+  entries.forEach((el, n) => {
+    const title = el.dataset.title || 'Sobre mí', meta = el.dataset.meta || 'Contacto';
+    const li = document.createElement('li');
+    li.innerHTML = `<a href="#"><span class="n">${roman[n]}</span><span>${title}</span><span class="m">${meta}</span></a>`;
+    li.firstChild.onclick = e => { e.preventDefault(); toggleIndex(false); goTo(el); };
+    list.appendChild(li);
+  });
+  function goTo(el){
+    if (mobile()) { scrollTo({ top: el.getBoundingClientRect().top + scrollY - 50, behavior: 'smooth' }); return; }
+    const x = el.offsetLeft - parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--side')) - 0;
+    const center = el.offsetLeft + el.offsetWidth / 2 - innerWidth / 2;
+    scrollTo({ top: track.offsetTop + Math.min(dist, Math.max(0, el.id === 'sobre-mi' ? dist : center)), behavior: 'smooth' });
+  }
+  function toggleIndex(open){ idx.classList.toggle('open', open); idx.setAttribute('aria-hidden', !open); }
+  $('#openIndex').onclick = () => toggleIndex(true);
+  $('#closeIndex').onclick = () => toggleIndex(false);
+  $('#indexShade').onclick = () => toggleIndex(false);
+  $$('[data-go="about"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); goTo($('#sobre-mi')); }));
+  $('.switch a.cur').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: track.offsetTop, behavior: 'smooth' }); });
+
+  /* Títulos recientes en la cabecera según lo que se ve */
+  const recent = $('#recent'), titles = $$('.project').map(p => p.dataset.title);
+  setInterval(() => {
+    if (mobile()) return;
+    const k = Math.min(titles.length - 2, Math.max(0, Math.round(cur / Math.max(1, dist) * (titles.length - 1))));
+    recent.textContent = `${titles[k]}, ${titles[k+1]},`;
+  }, 250);
+
+  /* Cursor */
+  if (matchMedia('(hover:hover)').matches) {
+    document.documentElement.classList.add('cur-on');
+    const c = $('#cursor'), lab = $('b', c);
+    let x = innerWidth/2, y = innerHeight/2, cxp = x, cyp = y;
+    addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; });
+    (function loop(){ cxp += (x - cxp) * .25; cyp += (y - cyp) * .25; c.style.transform = `translate3d(${cxp}px,${cyp}px,0)`; requestAnimationFrame(loop); })();
+    addEventListener('mouseover', e => {
+      const t = e.target.closest('a,button,[data-cursor]');
+      c.classList.toggle('hover', !!t);
+      const l = t && t.closest('[data-cursor]') ? t.closest('[data-cursor]').dataset.cursor : '';
+      lab.textContent = l; c.classList.toggle('label', !!l);
+    });
+  }
+
+  /* En el móvil, el scroll de la entrada lleva a la galería */
+  $('.scroll-hint').style.cursor = 'pointer';
+  $('.scroll-hint').onclick = () => scrollTo({ top: track.offsetTop, behavior: 'smooth' });
+})();
+</script>
+</body>
+</html>
